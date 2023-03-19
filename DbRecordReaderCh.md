@@ -1,0 +1,1 @@
+`DbRecordReaderCh` is a [Transform stream](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform) reading the ClickHouse HTTP response to a SELECT with [`FORMAT JSONCompactEachRowWithNamesAndTypes`](https://clickhouse.com/docs/en/sql-reference/formats#jsoncompacteachrowwithnamesandtypes) and emitting its content as a sequence of objects.
