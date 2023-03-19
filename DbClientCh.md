@@ -1,0 +1,23 @@
+`DbClientCh` is a thin wrapper above the native [http](https://nodejs.org/docs/latest/api/http.html) library acting as a ClickHouse database connection for a `doix` [Job](https://github.com/do-/node-doix/wiki/Job).
+
+Instances are created by [DbPoolCh](DbPoolCh) objects, part of [Application](https://github.com/do-/node-doix/wiki/Application). Application developers should never instantiate those objects directly. 
+
+# Properties
+| Name | Description
+| ---- | ---------- |
+| `uuid` | The unique ID of this client, mainly for logging purposes
+| `pool` | The [DbPoolCh](DbPoolCh) instance having produced this wrapper
+| `model` | a [DbModel](https://github.com/do-/node-doix-db/wiki/DbModel) representing the database structure
+| `lang` | An instance of [DbLangPg](DbLangPg) or its descendant used for generating/transforming query texts according to PostgreSQL dialect
+
+# Events
+| Name | Payload | Description
+| ---- | ---|---------- |
+| `start` | `{sql, params}` | emitted before executing any database query.
+| `error` | the error caught | emitted when an error occurs while executing a query
+| `finish` | | emitted right after the query execution is terminated (one way or another)
+
+# Methods
+| Name | Description
+| ---- | ---------- |
+| [do](do) | Execute an arbitrary statement
