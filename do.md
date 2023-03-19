@@ -1,4 +1,4 @@
-This [DbClientCh](DbClientCh)'s asynchronous method executes the given `sql` with the given `params` list by executing the HTTP POST request which body is the [bindParams](DbLangCh#bindparams-sql-params) result.
+This [DbClientCh](DbClientCh)'s asynchronous method executes the given `sql` with the given `params` list by sending the HTTP POST request which body is the [bindParams](DbLangCh#bindparams-sql-params) result.
 
 ```
 const t = 'my_table', id = 1
