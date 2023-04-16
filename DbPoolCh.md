@@ -7,7 +7,7 @@ The class is designed to provide some [Application](https://github.com/do-/node-
 
 ```js
 const {Application} = require ('doix')
-const {DbPoolPg} = require ('doix-db-clickhouse')
+const {DbPoolCh} = require ('doix-db-clickhouse')
 
 const app = new Application ({
   pools: {
