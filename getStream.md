@@ -8,7 +8,9 @@ The stream returned is a [DbRecordReaderCh](DbRecordReaderCh) instance. It has a
   const is = await db_dw.getStream (
     'SELECT * FROM in_data WHERE status = ?'
     , [100] 
-//  , {rowMode: 'array'}
+//  , {rowMode:
+//    'array'
+//    'scalar'
   )
 
   is.pipe (someWritable)
@@ -17,4 +19,4 @@ The stream returned is a [DbRecordReaderCh](DbRecordReaderCh) instance. It has a
 # Options
 | Name | Type | Description
 | ---- | ---- | ---------- |
-| `rowMode` | `undefined` or  `'array'` | If `'array'`, records are Arrays of column values, otherwise plain Objects (of key-value pairs). Unlike for [getArray](getArray), `'scalar'` option is not supported.
+| `rowMode` | `undefined`, `'array'` or  `'scalar'` | If `'array'`, records are Arrays of column values, otherwise plain Objects (of key-value pairs). If `'scalar'`, the 1st column's value is fetched as a whole record.
