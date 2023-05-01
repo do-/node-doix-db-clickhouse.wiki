@@ -9,3 +9,6 @@ Returns the `sql` string with all comments stripped off and `?`s replaced with c
 
 ## `parseType (src)`
 Transforms column type definitions provided with [response headers](https://clickhouse.com/docs/en/sql-reference/formats#jsoncompacteachrowwithnamesandtypes) (like `Int32` or `'Nullable(Decimal(10, 2))'`) into [DbColumn](https://github.com/do-/node-doix-db/wiki/DbColumn) instances.
+
+## `genSelectColumnsSql ()`
+Returns the SQL used by [getStreamOfExistingTables](getStreamOfExistingTables). As of now, it is a getter for a constant string.
