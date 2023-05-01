@@ -1,0 +1,3 @@
+`DbTableCollectorCh` is a [Transform stream](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform) used internally by the [getStreamOfExistingTables](https://github.com/do-/node-doix-db-clickhouse/wiki/getStreamOfExistingTables) method to merge sequences of [DbColumn](https://github.com/do-/node-doix-db/wiki/DbColumn)s together and produce [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable) instances.
+
+[genSelectColumnsSql ()](https://github.com/do-/node-doix-db-clickhouse/wiki/DbLangCh#genselectcolumnssql-) result is ordered the way that columns of each  table come sequentially from the last to the first one, so `DbTableCollectorCh` produces a new DbTable instance for each `_src.position == 1`.
