@@ -9,3 +9,7 @@
       * [setSession](setSession)
   * [DbLangCh](DbLangCh)
 * [DbRecordReaderCh](DbRecordReaderCh)
+* [DbColumnXformerCh](DbColumnXformerCh)
+* [DbTableCollectorCh](DbTableCollectorCh)
+
+
