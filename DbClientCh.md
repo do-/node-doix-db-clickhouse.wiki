@@ -23,4 +23,5 @@ Instances are created by [DbPoolCh](DbPoolCh) objects, part of [Application](htt
 | ---- | ---------- |
 | [do](do) | Execute an arbitrary statement
 | [getStream](getStream) | Select data as an object mode [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream
+| [getStreamOfExistingTables](getStreamOfExistingTables) | Lists tables as a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream of [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable) objects 
 | [setSession](setSession) | Set `session_id` and `session_timeout`
