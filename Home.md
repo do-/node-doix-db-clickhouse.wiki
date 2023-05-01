@@ -5,5 +5,7 @@
     * data manipulation methods
       * general
         * [do](do)
+    * special
+      * [setSession](setSession)
   * [DbLangCh](DbLangCh)
 * [DbRecordReaderCh](DbRecordReaderCh)
