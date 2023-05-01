@@ -19,4 +19,4 @@ await this.db.setSession ('THE_ID', 1000)   // entering custom session
 await this.db.do (//...
 ```
 
-Although simple setter, this method is declared asynchronous just to be available in the [resource proxy object](https://github.com/do-/node-doix/wiki/ResourcePool#setproxy-job-resourcename): as it is presumed to be first to be called so its wrapper actually acquires the real database connection before setting its properties.
+Although simple setter, this method is declared asynchronous just to be available in the [resource proxy object](https://github.com/do-/node-doix/wiki/ResourcePool#setproxy-job-resourcename): it is presumed the first to be called, so its wrapper actually acquires the real database connection before setting its properties.
