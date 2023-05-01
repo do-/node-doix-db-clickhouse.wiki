@@ -8,7 +8,8 @@ Instances are created by [DbPoolCh](DbPoolCh) objects, part of [Application](htt
 | `uuid` | The unique ID of this client, mainly for logging purposes
 | `pool` | The [DbPoolCh](DbPoolCh) instance having produced this wrapper
 | `model` | a [DbModel](https://github.com/do-/node-doix-db/wiki/DbModel) representing the database structure
-| `lang` | An instance of [DbLangPg](DbLangPg) or its descendant used for generating/transforming query texts according to PostgreSQL dialect
+| `lang` | An instance of [DbLangPg](DbLangPg) or its descendant used for generating/transforming query texts according to ClickHouse dialect
+| `url` | Computable property: the actual URL used to access the ClickHouse database server
 
 # Events
 | Name | Payload | Description
