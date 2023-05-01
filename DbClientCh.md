@@ -22,3 +22,4 @@ Instances are created by [DbPoolCh](DbPoolCh) objects, part of [Application](htt
 | Name | Description
 | ---- | ---------- |
 | [do](do) | Execute an arbitrary statement
+| [setSession](setSession) | Set `session_id` and `session_timeout`
