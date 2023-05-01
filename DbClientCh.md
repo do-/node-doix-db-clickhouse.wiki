@@ -22,4 +22,5 @@ Instances are created by [DbPoolCh](DbPoolCh) objects, part of [Application](htt
 | Name | Description
 | ---- | ---------- |
 | [do](do) | Execute an arbitrary statement
+| [getStream](getStream) | Select data as an object mode [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream
 | [setSession](setSession) | Set `session_id` and `session_timeout`
