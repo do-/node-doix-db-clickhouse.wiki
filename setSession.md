@@ -9,7 +9,7 @@ To unset `session_id`, `setSession ()` must be called with the explicit `null` a
 The `session_timeout` argument is appended to the URL only if set explicitly and only when `session_id` is sent too.
 
 ```js
-await this.db.setSession ()                 // entering session by default; same as this.db.setSession (this.db.uuid)
+await this.db.setSession ()                 // entering session by default; like this.db.setSession (this.db.uuid)
 await this.db.do (//...
 
 await this.db.setSession (null)             // session mode off
