@@ -9,6 +9,7 @@ Instances are created by [DbPoolCh](DbPoolCh) objects, part of [Application](htt
 | `pool` | The [DbPoolCh](DbPoolCh) instance having produced this wrapper
 | `model` | a [DbModel](https://github.com/do-/node-doix-db/wiki/DbModel) representing the database structure
 | `lang` | An instance of [DbLangPg](DbLangPg) or its descendant used for generating/transforming query texts according to ClickHouse dialect
+| `database` | The name of the database, if differs from the one inherided from the [pool](DbPoolCh) instance. Setting this works instead of the [USE](https://clickhouse.com/docs/en/sql-reference/statements/use) statement
 | `url` | Computable property: the actual URL used to access the ClickHouse database server
 
 # Events
