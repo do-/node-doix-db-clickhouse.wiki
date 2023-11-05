@@ -10,5 +10,10 @@ Strips off all comments from `call.sql`, normalizes whitespace and replaces `?`s
 ## `parseType (src)`
 Transforms column type definitions provided with [response headers](https://clickhouse.com/docs/en/sql-reference/formats#jsoncompacteachrowwithnamesandtypes) (like `Int32` or `'Nullable(Decimal(10, 2))'`) into [DbColumn](https://github.com/do-/node-doix-db/wiki/DbColumn) instances.
 
+## `genInserFormatSql (tableName, columns, options = [])`
+Returns the `INSERT INTO ${tableName} (${columns}) FORMAT ${options.FORMAT}` SQL string.
+
+`columns` entries may be plain strings or `{name...}` objects (think [DbColumn](https://github.com/do-/node-doix-db/wiki/DbColumn)).
+
 ## `genSelectColumnsSql ()`
 Returns the SQL used by [getStreamOfExistingTables](getStreamOfExistingTables). As of now, it is a getter for a constant string.
