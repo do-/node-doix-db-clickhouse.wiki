@@ -4,9 +4,9 @@
 See [parent class](https://github.com/do-/node-doix-db/wiki/DbClient#methods)
 
 ### `putStream (tableName, columns, options)`
-This  asynchronous method returns a binary [Writable stream](https://nodejs.org/docs/latest/api/stream.html#writable-streams) corresponding to an [[INSERT INTO ... FORMAT](https://www.postgresql.org/docs/current/sql-copy.html](https://clickhouse.com/docs/en/sql-reference/statements/insert-into)) statement.
+This  asynchronous method returns an instance of [http.ClientRequest](https://nodejs.org/docs/latest/api/http.html#class-httpclientrequest) with an additional field `[Symbol.for ('doixDbCall')]` containing the [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) for [INSERT INTO ... FORMAT](https://www.postgresql.org/docs/current/sql-copy.html](https://clickhouse.com/docs/en/sql-reference/statements/insert-into)) statement.
 
-The result is an instance of [http.ClientRequest](https://nodejs.org/docs/latest/api/http.html#class-httpclientrequest) with an additional field `[Symbol.for ('doixDbCall')]` representing the corresponding [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall).
+The SQL is printed into the stream and it's left open for writing.
 
 ```js
 const {db} = this, os = await db.putStream (
@@ -17,10 +17,12 @@ const {db} = this, os = await db.putStream (
   }
 )
 
+const call = os [Symbol.for ('doixDbCall')]
+
 await new Promise ((ok, fail) => {
 
   os.on ('error', fail)
-  os.on ('finish', ok)
+  call.on ('finish', () => call.error ? null : ok ())
 
   fs.createReadStream ('/tmp/payments.txt').pipe (os)
 
