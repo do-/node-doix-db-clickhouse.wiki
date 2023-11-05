@@ -4,7 +4,15 @@
 See [parent class](https://github.com/do-/node-doix-db/wiki/DbClient#methods)
 
 ### `putStream (tableName, columns, options)`
-This  asynchronous method returns an instance of [http.ClientRequest](https://nodejs.org/docs/latest/api/http.html#class-httpclientrequest) with an additional field `[Symbol.for ('doixDbCall')]` containing the [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) for [INSERT INTO ... FORMAT](https://www.postgresql.org/docs/current/sql-copy.html](https://clickhouse.com/docs/en/sql-reference/statements/insert-into)) statement.
+This  asynchronous method returns an instance of [http.ClientRequest](https://nodejs.org/docs/latest/api/http.html#class-httpclientrequest) representing an HTTP POST body where an [INSERT INTO ... FORMAT](https://www.postgresql.org/docs/current/sql-copy.html](https://clickhouse.com/docs/en/sql-reference/statements/insert-into)) statement with a line separator is just written.
+
+So this is a [Writable stream](https://nodejs.org/docs/latest/api/stream.html#class-streamwritable) open for printing tabular data into it.
+
+During the statement execution, any error, being it a client or server one, is emitted as an `'error'` event.
+
+Upon successful execution, a non-standard `'complete'` event is emitted. Unlike `'finish'`, it appears after not only was all data sent to the server, but also the response is received back, it's 200 OK and is read to the end.
+
+More details are available via an additional field `[Symbol.for ('doixDbCall')]` containing the corresponding [DbCall](https://github.com/do-/node-doix-db/wiki/DbCall) instance.
 
 The SQL is printed into the stream and it's left open for writing.
 
@@ -22,7 +30,7 @@ const call = os [Symbol.for ('doixDbCall')]
 await new Promise ((ok, fail) => {
 
   os.on ('error', fail)
-  call.on ('finish', () => call.error ? null : ok ())
+  os.on ('complete', ok)
 
   fs.createReadStream ('/tmp/payments.txt').pipe (os)
 
