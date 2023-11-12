@@ -17,3 +17,6 @@ Returns the `INSERT INTO ${tableName} (${columns}) FORMAT ${options.FORMAT}` SQL
 
 ## `genSelectColumnsSql ()`
 Returns the SQL used by [getStreamOfExistingTables](getStreamOfExistingTables). As of now, it is a getter for a constant string.
+
+## `genColumnDefinition`
+This overloaded version of the [original](https://github.com/do-/node-doix-db/wiki/DbLang#gencolumndefinition) method deals with the ClickHouse dialect oddity: wrapping `Nullable (...)` instead of appending `...[NOT] NULL`.
