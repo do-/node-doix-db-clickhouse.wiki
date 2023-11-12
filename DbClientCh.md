@@ -4,7 +4,11 @@
 See [parent class](https://github.com/do-/node-doix-db/wiki/DbClient#methods)
 
 ### `putStream (tableName, columns, options)`
-This  asynchronous method returns an instance of [http.ClientRequest](https://nodejs.org/docs/latest/api/http.html#class-httpclientrequest) representing an HTTP POST body where an [INSERT INTO ... FORMAT](https://www.postgresql.org/docs/current/sql-copy.html](https://clickhouse.com/docs/en/sql-reference/statements/insert-into)) statement with a line separator is just written.
+### `putObjectStream (tableName, columns, options)`
+This asynchronous method returns an instance of [DbCsvPrinter](https://github.com/do-/node-doix-db/wiki/DbCsvPrinter) piped into the `putBinaryStream (tableName, columns, options)` result. So, this is a writable object stream ready to accept records to be inserted into `tableName`.
+
+### `putBinaryStream (tableName, columns, options)`
+This asynchronous method returns an instance of [http.ClientRequest](https://nodejs.org/docs/latest/api/http.html#class-httpclientrequest) representing an HTTP POST body where an [INSERT INTO ... FORMAT](https://www.postgresql.org/docs/current/sql-copy.html](https://clickhouse.com/docs/en/sql-reference/statements/insert-into)) statement with a line separator is just written.
 
 So this is a [Writable stream](https://nodejs.org/docs/latest/api/stream.html#class-streamwritable) open for printing tabular data into it.
 
