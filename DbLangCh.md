@@ -18,5 +18,8 @@ Returns the `INSERT INTO ${tableName} (${columns}) FORMAT ${options.FORMAT}` SQL
 ## `genSelectColumnsSql ()`
 Returns the SQL used by [getStreamOfExistingTables](getStreamOfExistingTables). As of now, it is a getter for a constant string.
 
-## `genColumnDefinition`
+## `genColumnDefinition ()`
 This overloaded version of the [original](https://github.com/do-/node-doix-db/wiki/DbLang#gencolumndefinition) method deals with the ClickHouse dialect oddity: wrapping `Nullable (...)` instead of appending `...[NOT] NULL`.
+
+## `genCreateTempTable (table)`
+For a given [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable), returns the corresponding [`CREATE TEMPORARY TABLE ...`](https://clickhouse.com/docs/en/sql-reference/statements/create/table#temporary-tables) statement.
