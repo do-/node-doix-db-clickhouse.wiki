@@ -49,9 +49,13 @@ This internal method returns the ClickHouse REST API URL. The value retuned depe
 * `false` for DML, DDL etc.
 These cases differ on query parameters mostly corresponding to various query settings.
 
-| Name | Value | Description
-| - | - |-
-| session_id | The session ID (if any) | see `setSession`
+| wantResult| Name | Value | Description
+| - | - | - |-
+| | `session_id` | The session ID (if any) | see `setSession`
+| | `session_timeout` | The session timeout (if set) | see `setSession`
+
+
+
 
 ### `setSession (session_id[, session_timeout])`
 This asynchronous method sets the `session_id` and `session_timeout` parameters for the ClickHouse [http interface](https://clickhouse.com/docs/en/interfaces/http).
