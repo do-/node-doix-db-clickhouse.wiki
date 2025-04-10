@@ -53,9 +53,8 @@ These cases differ on query parameters mostly corresponding to various query set
 | - | - | - |-
 | | `session_id` | The session ID (if any) | see `setSession`
 | | `session_timeout` | The session timeout (if set) | see `setSession`
-
-
-
+| `true` | `output_format_json_quote_decimals` | `1` | 
+| `true` | `output_format_json_quote_decimals` | `1` | 
 
 ### `setSession (session_id[, session_timeout])`
 This asynchronous method sets the `session_id` and `session_timeout` parameters for the ClickHouse [http interface](https://clickhouse.com/docs/en/interfaces/http).
