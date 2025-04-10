@@ -45,8 +45,13 @@ This asynchronous method fetches the list of all tables of a currently connected
 
 ### `getURL (wantResult)`
 This internal method returns the ClickHouse REST API URL. The value retuned depends on the `wantResult` parameter indicating whether a result set is expected:
-* `true` for `SELECT` tatements
+* `true` for `SELECT` tatements;
 * `false` for DML, DDL etc.
+These cases differ on query parameters mostly corresponding to various query settings.
+
+| Name | Value | Description
+| - | - |-
+| session_id | The session ID (if any) | see `setSession`
 
 ### `setSession (session_id[, session_timeout])`
 This asynchronous method sets the `session_id` and `session_timeout` parameters for the ClickHouse [http interface](https://clickhouse.com/docs/en/interfaces/http).
