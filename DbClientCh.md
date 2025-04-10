@@ -43,6 +43,8 @@ await new Promise ((ok, fail) => {
 ### `getStreamOfExistingTables ()`
 This asynchronous method fetches the list of all tables of a currently connected database as a [Readable](https://nodejs.org/dist/latest/docs/api/stream.html#readable-streams) stream of [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable) objects.
 
+### `getURL (wantResult)`
+For a given boolean `wantResult`, this internal method returns the ClickHouse REST API URL.
 
 ### `setSession (session_id[, session_timeout])`
 This asynchronous method sets the `session_id` and `session_timeout` parameters for the ClickHouse [http interface](https://clickhouse.com/docs/en/interfaces/http).
