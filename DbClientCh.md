@@ -53,9 +53,9 @@ These cases differ on query parameters mostly corresponding to various query set
 | - | - | - |-
 | | `session_id` | The session ID (if any) | see `setSession`
 | | `session_timeout` | The session timeout (if set) | see `setSession`
-| `true` | [`output_format_decimal_trailing_zeros`](https://clickhouse.com/docs/operations/settings/formats#output_format_decimal_trailing_zeros) | `1` | 
-| `true` | [`output_format_json_quote_decimals`](https://clickhouse.com/docs/operations/settings/formats#output_format_json_quote_decimals) | `1` | 
-| `false` | [`max_partitions_per_insert_block`](https://clickhouse.com/docs/operations/settings/settings#max_partitions_per_insert_block) | `0` | 
+| `true` | [`output_format_decimal_trailing_zeros`](https://clickhouse.com/docs/operations/settings/formats#output_format_decimal_trailing_zeros) | `1` |  to guarantee DECIMAL's precision
+| `true` | [`output_format_json_quote_decimals`](https://clickhouse.com/docs/operations/settings/formats#output_format_json_quote_decimals) | `1` | to get DECIMALs as strings
+| `false` | [`max_partitions_per_insert_block`](https://clickhouse.com/docs/operations/settings/settings#max_partitions_per_insert_block) | `0` | to bypass INSERT limitations
 
 ### `setSession (session_id[, session_timeout])`
 This asynchronous method sets the `session_id` and `session_timeout` parameters for the ClickHouse [http interface](https://clickhouse.com/docs/en/interfaces/http).
