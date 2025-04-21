@@ -11,6 +11,9 @@ Extends the [original](https://github.com/do-/node-doix-db/wiki/DbLang#compareco
 ## `genColumnConstraints ()`
 Overrides the [original](https://github.com/do-/node-doix-db/wiki/DbLang#gencolumnconstraints) generator by returning `CODEC(${codec})` if `column.codec` is defined. Not really a constraint, but fits syntactically.
 
+## `genColumnDataType ()`
+Overrides the [original](https://github.com/do-/node-doix-db/wiki/DbLang#gencolumndatatype) method to honor the CliCkHouse specific function like `Nullable(...)`.
+
 ## `genColumnDefinition ()`
 This overloaded version of the [original](https://github.com/do-/node-doix-db/wiki/DbLang#gencolumndefinition) method deals with the ClickHouse dialect oddity: wrapping `Nullable (...)` instead of appending `...[NOT] NULL`.
 
