@@ -44,6 +44,13 @@ Overrides the [original](https://github.com/do-/node-doix-db/wiki/DbLang#getdbob
     body: 'match (x, y)',
 ```
 
+
+## `getRequiredMutation (asIs)`
+Returns the name of what to do with the `asIs` table based on `asIs.toDo`:
+* if it contains `'migrate-column'`, returns `'migrate'` (because changing `DEFAULT` requires the complete data rewrite)
+* if it contains `'add-column'` and/or `'alter-column'`, returns `'alter'`
+* otherwise, returns `null`.
+
 ## `normalizeSQL (call)`
 Strips off all comments from `call.sql`, normalizes whitespace and replaces `?`s with corresponding `call.params` processed with [quoteLiteral](https://github.com/do-/node-doix-db/wiki/DbLang#quoteliteral), empties `call.params` (for adequate logging).
 
