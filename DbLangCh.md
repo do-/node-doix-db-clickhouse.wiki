@@ -8,6 +8,9 @@ An instance of `DbLangCh` or its descendant is available as `.lang` property of 
 ## `compareColumns ()`
 Extends the [original](https://github.com/do-/node-doix-db/wiki/DbLang#comparecolumns) method by additionally comparing the `codec` property.
 
+## `genColumnConstraints ()`
+Overrides the [original](https://github.com/do-/node-doix-db/wiki/DbLang#gencolumnconstraints) generator by returning `CODEC(${codec})` if `column.codec` is defined. Not really a constraint, but fits syntactically.
+
 ## `genColumnDefinition ()`
 This overloaded version of the [original](https://github.com/do-/node-doix-db/wiki/DbLang#gencolumndefinition) method deals with the ClickHouse dialect oddity: wrapping `Nullable (...)` instead of appending `...[NOT] NULL`.
 
