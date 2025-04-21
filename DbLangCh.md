@@ -8,6 +8,12 @@ An instance of `DbLangCh` or its descendant is available as `.lang` property of 
 ## `compareColumns (dbColumn1, dbColumn2)`
 Extends the [original](https://github.com/do-/node-doix-db/wiki/DbLang#comparecolumns) method by additionally comparing the `codec` property.
 
+## `genAlter (asIs, toBe)`
+For a given [DbObject](https://github.com/do-/node-doix-db/wiki/DbObject), returns the corresponding `ALTER` statement to transform `asIs` into `toBe`. Actually, is a wrapper around `genAlterTable` rejecting all other types.
+
+## `genAlterTable (asIs, toBe)`
+For a given pair of [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable)s, returns the [`ALTER TABLE...`](https://clickhouse.com/docs/sql-reference/statements/alter/table) SQL.
+
 ## `genColumnConstraints (dbColumn)`
 Overrides the [original](https://github.com/do-/node-doix-db/wiki/DbLang#gencolumnconstraints) generator by returning `CODEC(${codec})` if `column.codec` is defined. Not really a constraint, but fits syntactically.
 
@@ -43,7 +49,6 @@ Overrides the [original](https://github.com/do-/node-doix-db/wiki/DbLang#getdbob
     ],
     body: 'match (x, y)',
 ```
-
 
 ## `getRequiredMutation (asIs)`
 Returns the name of what to do with the `asIs` table based on `asIs.toDo`:
