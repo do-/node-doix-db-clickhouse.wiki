@@ -5,17 +5,23 @@ Methods of this class have no access to any database on their own, they deal wit
 An instance of `DbLangCh` or its descendant is available as `.lang` property of each [DbPoolCh](DbPoolCh) and [DbClientCh](DbClientCh) object.
 # Methods
 
-## `compareColumns ()`
+## `compareColumns (dbColumn1, dbColumn2)`
 Extends the [original](https://github.com/do-/node-doix-db/wiki/DbLang#comparecolumns) method by additionally comparing the `codec` property.
 
-## `genColumnConstraints ()`
+## `genColumnConstraints (dbColumn)`
 Overrides the [original](https://github.com/do-/node-doix-db/wiki/DbLang#gencolumnconstraints) generator by returning `CODEC(${codec})` if `column.codec` is defined. Not really a constraint, but fits syntactically.
 
-## `genColumnDataType ()`
+## `genColumnDataType (dbColumn)`
 Overrides the [original](https://github.com/do-/node-doix-db/wiki/DbLang#gencolumndatatype) method to honor the CliCkHouse specific function like `Nullable(...)`.
 
-## `genColumnDefinition ()`
+## `genColumnDefinition (dbColumn)`
 This overloaded version of the [original](https://github.com/do-/node-doix-db/wiki/DbLang#gencolumndefinition) method deals with the ClickHouse dialect oddity: wrapping `Nullable (...)` instead of appending `...[NOT] NULL`.
+
+## `genCreate (dbObject)`
+For a given [DbObject](https://github.com/do-/node-doix-db/wiki/DbObject), returns the corresponding `CREATE` statement presuming the prior absence of the object in a database. Actually, is a wrapper around `genCreateTable` rejecting all other types.
+
+## `genCreateTable (dbTable)`
+For a given [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable), returns the [`CREATE TABLE...`](https://clickhouse.com/docs/sql-reference/statements/create/table) SQL.
 
 ## `genInserFormatSql (tableName, columns, options = {})`
 Returns the `INSERT INTO ${tableName} (${columns}) FORMAT ${options.FORMAT}` SQL string.
@@ -25,10 +31,10 @@ Returns the `INSERT INTO ${tableName} (${columns}) FORMAT ${options.FORMAT}` SQL
 ## `genSelectColumnsSql ()`
 Returns the SQL used by [getStreamOfExistingTables](getStreamOfExistingTables). As of now, it is a getter for a constant string.
 
-## `getDbColumnTypeDim`
+## `getDbColumnTypeDim (dbColumn)`
 Returns the same as the [original](https://github.com/do-/node-doix-db/wiki/DbLang#getdbcolumntypedim) method, but additionnaly sets `scale=8` for `DateTime64`.
 
-## `getDbObjectClass`
+## `getDbObjectClass (o)`
 Overrides the [original](https://github.com/do-/node-doix-db/wiki/DbLang#getdbobjectclass) method, always returns [DbFunction](https://github.com/do-/node-doix-db/wiki/DbFunction) when the `body` is present: as ClichHouse supports [UDF](https://clickhouse.com/docs/sql-reference/statements/create/function), but not procedures, and the result type is neber mentioned, `returns` is not needed. Parameters must be declared with (ignored) types though:
 ```js
     parameters: [
