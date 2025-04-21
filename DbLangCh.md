@@ -20,3 +20,13 @@ Returns the SQL used by [getStreamOfExistingTables](getStreamOfExistingTables). 
 
 ## `genColumnDefinition ()`
 This overloaded version of the [original](https://github.com/do-/node-doix-db/wiki/DbLang#gencolumndefinition) method deals with the ClickHouse dialect oddity: wrapping `Nullable (...)` instead of appending `...[NOT] NULL`.
+
+## `getDbObjectClass`
+Overrides the [original](https://github.com/do-/node-doix-db/wiki/DbLang#getdbobjectclass) method, always returns [DbFunction](https://github.com/do-/node-doix-db/wiki/DbFunction) when the `body` is present: as ClichHouse supports [UDF](https://clickhouse.com/docs/sql-reference/statements/create/function), but not procedures, and the result type is neber mentioned, `returns` is not needed. Parameters must be declared with (ignored) types though:
+```js
+    parameters: [
+    	'x String',
+    	'y String',
+    ],
+    body: 'match (x, y)',
+```
