@@ -48,6 +48,14 @@ Returns the `INSERT INTO ${tableName} (${columns}) FORMAT ${options.FORMAT}` SQL
 
 `columns` entries may be plain strings or `{name...}` objects (think [DbColumn](https://github.com/do-/node-doix-db/wiki/DbColumn)).
 
+## `genMigrate (asIs, toBe)`
+For a given pair of [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable)s, generates the sequence of statements:
+* `CREATE TABLE ...`
+* `INSERT INTO ... SELECT ... WHERE (pk IS NOT NULL)`
+* `DROP TABLE ...`
+* `RENAME TABLE ... TO ...`
+that recreates the table as defined by `toBe`, migrating old data when possible.
+
 ## `genSelectColumnsSql ()`
 Returns the SQL used by [getStreamOfExistingTables](getStreamOfExistingTables). As of now, it is a getter for a constant string.
 
