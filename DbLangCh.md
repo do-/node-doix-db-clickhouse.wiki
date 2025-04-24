@@ -6,7 +6,7 @@ An instance of `DbLangCh` or its descendant is available as `.lang` property of 
 # Methods
 
 ## `compareColumns (dbColumn1, dbColumn2)`
-Extends the [original](https://github.com/do-/node-doix-db/wiki/DbLang#comparecolumns) method by additionally comparing the `codec` property.
+Extends the [original](https://github.com/do-/node-doix-db/wiki/DbLang#comparecolumns) method by additionally comparing the `codec` and `comment` properties.
 
 ## `genAlter (asIs, toBe)`
 For a given [DbObject](https://github.com/do-/node-doix-db/wiki/DbObject), returns the corresponding `ALTER` statement to transform `asIs` into `toBe`. Actually, is a wrapper around `genAlterTable` rejecting all other types.
