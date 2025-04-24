@@ -96,6 +96,9 @@ Returns the name of what to do with the `asIs` table based on `asIs.toDo`:
 * if it contains `'add-column'` and/or `'alter-column'`, returns `'alter'`
 * otherwise, returns `null`.
 
+## `getTypeDefinition (type)`
+For a given string `type` (such as `'UInt32'` or `'VARCHAR'`), returns a [DbType](https://github.com/do-/node-doix-db/wiki/DbType) instance representing the type.
+
 ## `normalizeSQL (call)`
 Strips off all comments from `call.sql`, normalizes whitespace and replaces `?`s with corresponding `call.params` processed with [quoteLiteral](https://github.com/do-/node-doix-db/wiki/DbLang#quoteliteral), empties `call.params` (for adequate logging).
 
