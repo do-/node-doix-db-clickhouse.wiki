@@ -15,7 +15,12 @@ For a given pair of [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable)s
 For a given pair of [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable)s, returns the [`ALTER TABLE...`](https://clickhouse.com/docs/sql-reference/statements/alter/table) SQL.
 
 ## `genColumnConstraints (dbColumn)`
-Overrides the [original](https://github.com/do-/node-doix-db/wiki/DbLang#gencolumnconstraints) generator by returning `CODEC(${codec})` if `column.codec` is defined. Not really a constraint, but fits syntactically.
+Overrides the [original](https://github.com/do-/node-doix-db/wiki/DbLang#gencolumnconstraints) generator by returning 
+
+* `COMMENT '${commment}'`
+* `CODEC(${codec})` 
+
+for truthy `column.commment` and `column.codec` respectively. Not really constraints, but it fit syntactically.
 
 ## `genColumnDataType (dbColumn)`
 Overrides the [original](https://github.com/do-/node-doix-db/wiki/DbLang#gencolumndatatype) method to honor the CliCkHouse specific function like `Nullable(...)`.
