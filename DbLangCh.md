@@ -88,7 +88,7 @@ Overrides the [original](https://github.com/do-/node-doix-db/wiki/DbLang#getdbob
 Returns the name of what to do with the `asIs` column based on `toBe`:
 * `nullable` changes from `true` to `false`, returns `'migrate-column'`;
 * if `asIs.diff` is empty, returns null;
-* otherwise, returns 'alter-column'.
+* otherwise, returns `'alter-column'`.
 
 ## `getRequiredMutation (asIs)`
 Returns the name of what to do with the `asIs` table based on `asIs.toDo`:
