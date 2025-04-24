@@ -56,6 +56,15 @@ For a given pair of [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable)s
 * `RENAME TABLE ... TO ...`
 that recreates the table as defined by `toBe`, migrating old data when possible.
 
+## `genReCreate (o)`
+Based on the type of `o`, proxies the call to `genReCreateView` or `genReCreateFunction` or throws an error.
+
+## `genReCreateFunction (dbFunction)`
+For a given [DbFunction](https://github.com/do-/node-doix-db/wiki/DbFunction), returns the corresponding `CREATE OR REPLACE FUNCTION ...` statement source.
+
+## `genReCreateView (dbView)`
+For a given [DbView](https://github.com/do-/node-doix-db/wiki/DbView), returns the corresponding `CREATE OR REPLACE VIEW ...` statement source.
+
 ## `genSelectColumnsSql ()`
 Returns the SQL used by [getStreamOfExistingTables](getStreamOfExistingTables). As of now, it is a getter for a constant string.
 
