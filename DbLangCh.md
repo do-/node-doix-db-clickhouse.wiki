@@ -37,6 +37,12 @@ For a given [DbObject](https://github.com/do-/node-doix-db/wiki/DbObject), retur
 ## `genCreateTable (dbTable)`
 For a given [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable), returns the [`CREATE TABLE...`](https://clickhouse.com/docs/sql-reference/statements/create/table) SQL.
 
+## `genDropTableColumns ()`
+Generates the sequence of `ALTER TABLE ... DROP COLUMN ...` statements for all existing columns with `null` declarations.
+
+## `genDDL ()`
+Overrides the [original](https://github.com/do-/node-doix-db/wiki/DbLang#genddl) generator for the local SQL dialect. 
+
 ## `genInserFormatSql (tableName, columns, options = {})`
 Returns the `INSERT INTO ${tableName} (${columns}) FORMAT ${options.FORMAT}` SQL string.
 
