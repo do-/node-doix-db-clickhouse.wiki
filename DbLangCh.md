@@ -20,7 +20,7 @@ Overrides the [original](https://github.com/do-/node-doix-db/wiki/DbLang#gencolu
 * `COMMENT '${commment}'`
 * `CODEC(${codec})` 
 
-for truthy `column.commment` and `column.codec` respectively. Not really constraints, but it fit syntactically.
+for truthy `column.commment` and `column.codec` respectively. Not really constraints, but the syntax is correct.
 
 ## `genColumnDataType (dbColumn)`
 Overrides the [original](https://github.com/do-/node-doix-db/wiki/DbLang#gencolumndatatype) method to honor the CliCkHouse specific function like `Nullable(...)`.
