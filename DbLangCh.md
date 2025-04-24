@@ -9,7 +9,7 @@ An instance of `DbLangCh` or its descendant is available as `.lang` property of 
 Extends the [original](https://github.com/do-/node-doix-db/wiki/DbLang#comparecolumns) method by additionally comparing the `codec` and `comment` properties.
 
 ## `genAlter (asIs, toBe)`
-For a given [DbObject](https://github.com/do-/node-doix-db/wiki/DbObject), returns the corresponding `ALTER` statement to transform `asIs` into `toBe`. Actually, is a wrapper around `genAlterTable` rejecting all other types.
+For a given pair of [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable)s, proxies the call to `genAlterTable (asIs, toBe)`. Throws an error for all other types of arguments.
 
 ## `genAlterTable (asIs, toBe)`
 For a given pair of [DbTable](https://github.com/do-/node-doix-db/wiki/DbTable)s, returns the [`ALTER TABLE...`](https://clickhouse.com/docs/sql-reference/statements/alter/table) SQL.
