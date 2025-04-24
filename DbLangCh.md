@@ -25,6 +25,9 @@ for truthy `column.commment` and `column.codec` respectively. Not really constra
 ## `genColumnDataType (dbColumn)`
 Overrides the [original](https://github.com/do-/node-doix-db/wiki/DbLang#gencolumndatatype) method to honor the CliCkHouse specific function like `Nullable(...)`.
 
+## `genCommentClause (comment)`
+For a truthy `commment`, returns `COMMENT '${commment}'`, quoted properly. Otherwise, returns a zero length string (`''`).
+
 ## `genColumnDefinition (dbColumn)`
 This overloaded version of the [original](https://github.com/do-/node-doix-db/wiki/DbLang#gencolumndefinition) method deals with the ClickHouse dialect oddity: wrapping `Nullable (...)` instead of appending `...[NOT] NULL`.
 
