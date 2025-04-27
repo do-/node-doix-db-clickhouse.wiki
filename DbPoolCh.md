@@ -11,7 +11,7 @@ const {DbPoolCh} = require ('doix-db-clickhouse')
 
 const app = new Application ({
   pools: {
-    db_dw: new DbPoolCh ({
+    dbSomething: new DbPoolCh ({
       url: 'http://default:p4$$w0rD@my_host:8123/?database=default',
 //    options: {timeout: 1000},
 //    agent: {maxSockets: 10},
