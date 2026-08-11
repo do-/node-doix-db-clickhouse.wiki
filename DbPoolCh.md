@@ -30,8 +30,8 @@ const app = new Application ({
 | `options` | `{}` | Options for [http.request](https://nodejs.org/docs/latest/api/http.html#http_http_request_url_options_callback)
 | `agent` | `{}` | Options for [new http.Agent ()](https://nodejs.org/docs/latest/api/http.html#new-agentoptions)
 | `logger` | `job.logger` | A [winston](https://github.com/winstonjs/winston) like Logger object.
-| `lang` | new [DbLangCh](DbLangCh) | An instance of [DbLangCh](DbLangCh) or its descendant
-| `eventLoggerClass` | [DbEventLogger](https://github.com/do-/node-doix-db/wiki/DbEventLogger) | An [EventLogger](https://github.com/do-/node-doix/wiki/EventLogger) descendant class to create for each new client instance. 
+| `lang` | `new [DbLangCh](DbLangCh)` | An instance of [DbLangCh](DbLangCh) or its descendant
+| `eventLoggerClass` | [`DbEventLogger`](https://github.com/do-/node-doix-db/wiki/DbEventLogger) | An [EventLogger](https://github.com/do-/node-doix/wiki/EventLogger) descendant class to create for each new client instance. 
 
 # Properties
 | Name | Description
