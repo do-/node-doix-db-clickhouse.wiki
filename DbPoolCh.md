@@ -26,6 +26,7 @@ const app = new Application ({
 | Name | Description
 | ------------- | ------------- |
 | `url` | The HTTP URL of ClickHouse RESTful service endpoint
+| `database` | The name of the database to connect to
 | `options` | Options to [http.request](https://nodejs.org/docs/latest/api/http.html#http_http_request_url_options_callback)
 | `agent` | Options for [new http.Agent ()](https://nodejs.org/docs/latest/api/http.html#new-agentoptions)
 | `logger` | A [winston](https://github.com/winstonjs/winston) like Logger object. Unless mentioned, all output goes to containing [Job](https://github.com/do-/node-doix/wiki/Job)'s loggers.
