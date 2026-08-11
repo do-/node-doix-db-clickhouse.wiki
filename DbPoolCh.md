@@ -23,15 +23,15 @@ const app = new Application ({
 })
 ```
 ## Options
-| Name | Description
-| ------------- | ------------- |
-| `url` | The HTTP URL of ClickHouse RESTful service endpoint
-| `database` | The name of the database to connect to
-| `options` | Options to [http.request](https://nodejs.org/docs/latest/api/http.html#http_http_request_url_options_callback)
-| `agent` | Options for [new http.Agent ()](https://nodejs.org/docs/latest/api/http.html#new-agentoptions)
-| `logger` | A [winston](https://github.com/winstonjs/winston) like Logger object. Unless mentioned, all output goes to containing [Job](https://github.com/do-/node-doix/wiki/Job)'s loggers.
-| `lang` | An instance of [DbLangCh](DbLangCh) or its descendant. A `new DbLangCh ()` is used by default
-| `eventLoggerClass` | An [EventLogger](https://github.com/do-/node-doix/wiki/EventLogger) descendant class to create for each new client instance. By default, [DbEventLogger](https://github.com/do-/node-doix-db/wiki/DbEventLogger) is used.
+| Name | Default | Description
+| ------ | ------- | ------------- |
+| `url` |  | The HTTP URL of ClickHouse RESTful service endpoint
+| `database` |  | The name of the database to connect to
+| `options` | `{}` | Options for [http.request](https://nodejs.org/docs/latest/api/http.html#http_http_request_url_options_callback)
+| `agent` | `{}` | Options for [new http.Agent ()](https://nodejs.org/docs/latest/api/http.html#new-agentoptions)
+| `logger` | `job.logger` | A [winston](https://github.com/winstonjs/winston) like Logger object.
+| `lang` | new [DbLangCh](DbLangCh) | An instance of [DbLangCh](DbLangCh) or its descendant
+| `eventLoggerClass` | [DbEventLogger](https://github.com/do-/node-doix-db/wiki/DbEventLogger) | An [EventLogger](https://github.com/do-/node-doix/wiki/EventLogger) descendant class to create for each new client instance. 
 
 # Properties
 | Name | Description
